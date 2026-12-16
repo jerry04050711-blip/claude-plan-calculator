@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/index.html

@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mwMndAg+YNyycJFvP8msvGvz1P5QYWmnJ2eGqC5pht0=' 'sha256-JugFq9DHYEYhBf79rhGlQRjQFe2W5aaTM7W3WWzQdQM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Claude Plan Value Calculator</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Claude Plan Value Calculator" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;sha256-mwMndAg+YNyycJFvP8msvGvz1P5QYWmnJ2eGqC5pht0=&#x27; &#x27;sha256-JugFq9DHYEYhBf79rhGlQRjQFe2W5aaTM7W3WWzQdQM=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; connect-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Claude Plan Value Calculator&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Theme tokens */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal typography and layout tokens */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy CSS variable aliases */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;claude-plan-value-calculator&quot;&gt;
+  &lt;style&gt;
+    #claude-plan-value-calculator {
+      color: var(--foreground);
+      display: grid;
+      gap: 22px;
+    }
+    #claude-plan-value-calculator .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+      align-items: end;
+    }
+    #claude-plan-value-calculator .section-head,
+    #claude-plan-value-calculator .criterion-strip,
+    #claude-plan-value-calculator .table-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #claude-plan-value-calculator .criterion-strip {
+      justify-content: flex-start;
+      padding-block: 10px;
+      border-block: 1px solid var(--border);
+    }
+    #claude-plan-value-calculator .criterion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #claude-plan-value-calculator .criterion-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--viz-series-1);
+      flex: 0 0 auto;
+    }
+    #claude-plan-value-calculator .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #claude-plan-value-calculator .viz-stat-value {
+      white-space: nowrap;
+    }
+    #claude-plan-value-calculator .table input[type=&quot;number&quot;] {
+      min-width: 92px;
+    }
+    #claude-plan-value-calculator .table input[type=&quot;text&quot;] {
+      min-width: 120px;
+    }
+    #claude-plan-value-calculator .table select {
+      min-width: 112px;
+    }
+    #claude-plan-value-calculator .purchase-cell {
+      min-width: 64px;
+    }
+    #claude-plan-value-calculator .chart-wrap {
+      width: 100%;
+      position: relative;
+    }
+    #claude-plan-value-calculator .result-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    #claude-plan-value-calculator .result-chart .grid-line,
+    #claude-plan-value-calculator .result-chart .break-line {
+      stroke: var(--border);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    #claude-plan-value-calculator .result-chart .break-line {
+      stroke: var(--foreground);
+      stroke-dasharray: 4 4;
+    }
+    #claude-plan-value-calculator .result-chart .bar-pass {
+      fill: var(--viz-series-1);
+    }
+    #claude-plan-value-calculator .result-chart .bar-fail {
+      fill: var(--destructive);
+    }
+    #claude-plan-value-calculator .result-chart text {
+      fill: var(--foreground);
+      font: inherit;
+    }
+    #claude-plan-value-calculator .result-chart .axis-text {
+      fill: var(--muted-foreground);
+    }
+    #claude-plan-value-calculator .result-chart .value-text {
+      font-weight: 500;
+    }
+    #claude-plan-value-calculator .status-pass {
+      color: var(--foreground);
+      font-weight: 500;
+    }
+    #claude-plan-value-calculator .status-warn {
+      color: var(--destructive);
+      font-weight: 500;
+    }
+    #claude-plan-value-calculator [aria-invalid=&quot;true&quot;] {
+      border-color: var(--destructive);
+    }
+    #claude-plan-value-calculator .field-error {
+      display: block;
+      color: var(--destructive);
+      font-size: 0.8rem;
+    }
+    #claude-plan-value-calculator .empty-state {
+      color: var(--muted-foreground);
+      padding-block: 28px;
+      text-align: center;
+      border-block: 1px solid var(--border);
+    }
+    #claude-plan-value-calculator .logic-table th:first-child {
+      width: 120px;
+    }
+    @media (max-width: 620px) {
+      #claude-plan-value-calculator .input-grid,
+      #claude-plan-value-calculator .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  &lt;/style&gt;
+
+  &lt;section aria-labelledby=&quot;baseline-heading&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;h2 id=&quot;baseline-heading&quot;&gt;比較基準&lt;/h2&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;所有價格由你填入&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;viz-controls input-grid&quot;&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;official-5x&quot;&gt;
+        官方 5X 月費（NT$）
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;official-5x&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;any&quot; placeholder=&quot;例如 4300&quot; inputmode=&quot;decimal&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;official-20x&quot;&gt;
+        官方 20X 月費（NT$）
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;official-20x&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;any&quot; placeholder=&quot;例如 8600&quot; inputmode=&quot;decimal&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;fx-rate&quot;&gt;
+        人民幣匯率（NT$／¥1）
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;fx-rate&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;any&quot; placeholder=&quot;自行填入&quot; inputmode=&quot;decimal&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;billing-days&quot;&gt;
+        官方計費天數
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;billing-days&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;366&quot; step=&quot;1&quot; value=&quot;30&quot; inputmode=&quot;numeric&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;burst-demand&quot; data-tooltip=&quot;1 代表完整 5X 五小時額度；4 代表約一個完整 20X 視窗&quot;&gt;
+        短時需求（5X 等值）
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;burst-demand&quot; type=&quot;number&quot; min=&quot;0.25&quot; max=&quot;20&quot; step=&quot;any&quot; value=&quot;1&quot; inputmode=&quot;decimal&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;weekly-threshold&quot; data-tooltip=&quot;樣本交付時，週額度剩餘至少要達到的比例&quot;&gt;
+        最低週額度剩餘（%）
+        &lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; id=&quot;weekly-threshold&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;any&quot; value=&quot;80&quot; inputmode=&quot;decimal&quot;&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;criterion-strip text-small&quot; aria-label=&quot;判定條件&quot;&gt;
+    &lt;span class=&quot;criterion&quot;&gt;&lt;span class=&quot;criterion-mark&quot;&gt;&lt;/span&gt;價格：預估存活日 ≥ 回本日&lt;/span&gt;
+    &lt;span class=&quot;criterion&quot;&gt;&lt;span class=&quot;criterion-mark&quot;&gt;&lt;/span&gt;爆發：五小時可用容量 ≥ 短時需求&lt;/span&gt;
+    &lt;span class=&quot;criterion&quot;&gt;&lt;span class=&quot;criterion-mark&quot;&gt;&lt;/span&gt;週額度：交付剩餘 ≥ 最低門檻&lt;/span&gt;
+    &lt;span class=&quot;criterion&quot;&gt;&lt;span class=&quot;criterion-mark&quot;&gt;&lt;/span&gt;風險：來源獨立標示，不與價格混算&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;section aria-labelledby=&quot;samples-heading&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;h2 id=&quot;samples-heading&quot;&gt;樣本登記&lt;/h2&gt;
+      &lt;button class=&quot;btn btn-primary&quot; id=&quot;add-sample&quot; type=&quot;button&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;＋&lt;/span&gt;新增一筆&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;table-responsive&quot;&gt;
+      &lt;table class=&quot;table table-sm&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;已購&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;樣本名稱&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;方案&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;來源&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;數量&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;實付單價&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;幣別&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;存活天數&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;5h 剩餘%&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;週剩餘%&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;操作&lt;/span&gt;&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody id=&quot;sample-body&quot;&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;viz-grid stats&quot; aria-label=&quot;樣本統計&quot;&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;div class=&quot;text-muted&quot;&gt;已登記樣本&lt;/div&gt;
+      &lt;div class=&quot;viz-stat-value&quot; id=&quot;sample-count&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;text-small&quot;&gt;已填有效價格&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;div class=&quot;text-muted&quot;&gt;已購帳號數&lt;/div&gt;
+      &lt;div class=&quot;viz-stat-value&quot; id=&quot;purchased-count&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;text-small&quot;&gt;依各列數量加總&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;div class=&quot;text-muted&quot;&gt;目前實際支出&lt;/div&gt;
+      &lt;div class=&quot;viz-stat-value&quot; id=&quot;actual-spend&quot;&gt;NT$0&lt;/div&gt;
+      &lt;div class=&quot;text-small&quot;&gt;只加總勾選「已購」&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;div class=&quot;text-muted&quot;&gt;符合需求&lt;/div&gt;
+      &lt;div class=&quot;viz-stat-value&quot; id=&quot;fit-count&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;text-small&quot;&gt;價格、爆發與週額度皆通過&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section aria-labelledby=&quot;cost-chart-heading&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;h2 id=&quot;cost-chart-heading&quot;&gt;有效日成本相對官方&lt;/h2&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;100% 為價格打平；越低越省&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;chart-empty&quot; class=&quot;empty-state&quot;&gt;填入官方月費與至少一筆樣本價格後顯示&lt;/div&gt;
+    &lt;div id=&quot;chart-wrap&quot; class=&quot;chart-wrap&quot; hidden&gt;
+      &lt;svg id=&quot;cost-chart&quot; class=&quot;result-chart&quot; viewBox=&quot;0 0 736 260&quot; role=&quot;img&quot; aria-labelledby=&quot;cost-chart-title cost-chart-desc&quot;&gt;
+        &lt;title id=&quot;cost-chart-title&quot;&gt;各樣本有效日成本相對官方方案的比例&lt;/title&gt;
+        &lt;desc id=&quot;cost-chart-desc&quot;&gt;低於百分之百代表樣本在預估存活天數下，比同級官方方案的每日成本低。&lt;/desc&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section aria-labelledby=&quot;results-heading&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;h2 id=&quot;results-heading&quot;&gt;核算結果&lt;/h2&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;每列以同級官方方案比較&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;table-responsive&quot;&gt;
+      &lt;table class=&quot;table table-sm&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;樣本&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;總成本&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;有效日成本&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;回本日&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;價格&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;爆發&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;週額度&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;風險&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;結論&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody id=&quot;result-body&quot;&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section aria-labelledby=&quot;logic-heading&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;h2 id=&quot;logic-heading&quot;&gt;計算邏輯&lt;/h2&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;五小時倍率為比較模型，不代表固定 token 數&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;table class=&quot;table table-sm logic-table&quot;&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;換算成本&lt;/th&gt;&lt;td&gt;實付單價 × 數量 × 匯率（台幣價格匯率視為 1）&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;官方日成本&lt;/th&gt;&lt;td&gt;同級官方月費 ÷ 官方計費天數&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;有效日成本&lt;/th&gt;&lt;td&gt;單一帳號換算成本 ÷ 預估存活天數&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;回本日&lt;/th&gt;&lt;td&gt;單一帳號換算成本 ÷ 官方日成本，無條件進位&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;五小時容量&lt;/th&gt;&lt;td&gt;數量 × 方案倍率（5X＝1、20X＝4）× 五小時剩餘比例&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;最終合適&lt;/th&gt;&lt;td&gt;價格、五小時容量與週額度皆通過；來源風險另行標示&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    (() =&gt; {
+      const root = document.getElementById(&#x27;claude-plan-value-calculator&#x27;);
+      const NS = &#x27;http://www.w3.org/2000/svg&#x27;;
+      const sampleBody = root.querySelector(&#x27;#sample-body&#x27;);
+      const resultBody = root.querySelector(&#x27;#result-body&#x27;);
+      const controls = {
+        official5x: root.querySelector(&#x27;#official-5x&#x27;),
+        official20x: root.querySelector(&#x27;#official-20x&#x27;),
+        fx: root.querySelector(&#x27;#fx-rate&#x27;),
+        billingDays: root.querySelector(&#x27;#billing-days&#x27;),
+        burstDemand: root.querySelector(&#x27;#burst-demand&#x27;),
+        weeklyThreshold: root.querySelector(&#x27;#weekly-threshold&#x27;)
+      };
+      let nextId = 5;
+      let samples = Array.from({ length: 4 }, (_, index) =&gt; ({
+        id: index + 1,
+        purchased: false,
+        name: &#x27;&#x27;,
+        plan: index === 0 ? &#x27;5X&#x27; : &#x27;20X&#x27;,
+        source: &#x27;resale&#x27;,
+        quantity: 1,
+        unitPrice: &#x27;&#x27;,
+        currency: &#x27;CNY&#x27;,
+        survivalDays: 30,
+        sessionRemaining: 100,
+        weeklyRemaining: 100
+      }));
+
+      function showFieldError(control, message) {
+        const id = `numeric-error-${control.id || `${control.closest(&#x27;tr&#x27;).dataset.id}-${control.dataset.field}`}`;
+        let hint = document.getElementById(id);
+        if (message) {
+          if (!hint) {
+            hint = document.createElement(&#x27;span&#x27;);
+            hint.id = id;
+            hint.className = &#x27;field-error&#x27;;
+            control.after(hint);
+          }
+          hint.textContent = message;
+          control.setAttribute(&#x27;aria-invalid&#x27;, &#x27;true&#x27;);
+          control.setAttribute(&#x27;aria-describedby&#x27;, id);
+        } else if (hint) {
+          hint.remove();
+          control.removeAttribute(&#x27;aria-invalid&#x27;);
+          control.removeAttribute(&#x27;aria-describedby&#x27;);
+        }
+      }
+
+      function readNumber(control, message, optionalPositive = false) {
+        const raw = control.value;
+        const value = control.valueAsNumber;
+        const blank = !raw &amp;&amp; !control.validity.badInput;
+        const exact = raw &amp;&amp; Number.isFinite(value) ? decimal(raw) : null;
+        const invalid = !(blank &amp;&amp; optionalPositive) &amp;&amp; (!exact ||
+          (control.min &amp;&amp; below(exact, decimal(control.min))) ||
+          (control.max &amp;&amp; below(decimal(control.max), exact)) ||
+          (control.step === &#x27;1&#x27; &amp;&amp; exact.n % exact.d !== 0n) ||
+          (optionalPositive &amp;&amp; exact.n &lt;= 0n));
+        showFieldError(control, invalid ? message : &#x27;&#x27;);
+        return { value: invalid ? NaN : value, exact: invalid ? null : exact, invalid };
+      }
+
+      // Keep the input digits. Denominators remain powers of ten until division.
+      function decimal(raw) {
+        const [mantissa, exponent = &#x27;0&#x27;] = raw.toLowerCase().split(&#x27;e&#x27;);
+        const [whole, fraction = &#x27;&#x27;] = mantissa.split(&#x27;.&#x27;);
+        const n = BigInt(whole + fraction);
+        if (!n) return { n: 0n, d: 1n };
+        const scale = Number(exponent) - fraction.length;
+        if (Math.abs(scale) &gt; raw.length + 400) return null;
+        return { n: n * 10n ** BigInt(Math.max(0, scale)), d: 10n ** BigInt(Math.max(0, -scale)) };
+      }
+
+      const below = (a, b) =&gt; a.n * b.d &lt; b.n * a.d;
+      const product = (a, b) =&gt; ({ n: a.n * b.n, d: a.d * b.d });
+      const rounded = ({ n, d }) =&gt; (2n * n + d) / (2n * d);
+
+      function capacityText({ n, d }) {
+        const digits = String(n % d).padStart(String(d).length - 1, &#x27;0&#x27;).replace(/0+$/, &#x27;&#x27;);
+        return `${n / d}.${digits.padEnd(2, &#x27;0&#x27;)}×`;
+      }
+
+      function money(value) {
+        return value ? `NT$${rounded(value).toLocaleString(&#x27;zh-TW&#x27;)}` : &#x27;—&#x27;;
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll(&#x27;&amp;&#x27;, &#x27;&amp;amp;&#x27;)
+          .replaceAll(&#x27;&lt;&#x27;, &#x27;&amp;lt;&#x27;)
+          .replaceAll(&#x27;&gt;&#x27;, &#x27;&amp;gt;&#x27;)
+          .replaceAll(&#x27;&quot;&#x27;, &#x27;&amp;quot;&#x27;)
+          .replaceAll(&quot;&#x27;&quot;, &#x27;&amp;#039;&#x27;);
+      }
+
+      function riskFor(source) {
+        if (source === &#x27;official&#x27;) return { label: &#x27;低&#x27;, level: &#x27;low&#x27; };
+        if (source === &#x27;topup&#x27;) return { label: &#x27;中&#x27;, level: &#x27;medium&#x27; };
+        return { label: &#x27;高&#x27;, level: &#x27;high&#x27; };
+      }
+
+      function sourceOptions(selected) {
+        return [
+          [&#x27;official&#x27;, &#x27;官方本人自購&#x27;],
+          [&#x27;topup&#x27;, &#x27;自有帳號代充&#x27;],
+          [&#x27;resale&#x27;, &#x27;成品／轉售帳號&#x27;],
+          [&#x27;relay&#x27;, &#x27;中轉／共享&#x27;]
+        ].map(([value, label]) =&gt; `&lt;option value=&quot;${value}&quot;${selected === value ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;${label}&lt;/option&gt;`).join(&#x27;&#x27;);
+      }
+
+      function rowMarkup(sample) {
+        return `
+          &lt;tr data-id=&quot;${sample.id}&quot;&gt;
+            &lt;td class=&quot;purchase-cell text-center&quot;&gt;
+              &lt;input autocomplete=&quot;off&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot; data-field=&quot;purchased&quot; aria-label=&quot;將 ${escapeHtml(sample.name || `樣本 ${sample.id}`)} 納入實際支出&quot;${sample.purchased ? &#x27; checked&#x27; : &#x27;&#x27;}&gt;
+            &lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;text&quot; data-field=&quot;name&quot; value=&quot;${escapeHtml(sample.name)}&quot; placeholder=&quot;樣本 ${sample.id}&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;
+              &lt;select autocomplete=&quot;off&quot; class=&quot;form-select&quot; data-field=&quot;plan&quot;&gt;
+                &lt;option value=&quot;5X&quot;${sample.plan === &#x27;5X&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;5X&lt;/option&gt;
+                &lt;option value=&quot;20X&quot;${sample.plan === &#x27;20X&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;20X&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/td&gt;
+            &lt;td&gt;&lt;select autocomplete=&quot;off&quot; class=&quot;form-select&quot; data-field=&quot;source&quot;&gt;${sourceOptions(sample.source)}&lt;/select&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;9007199254740991&quot; step=&quot;1&quot; data-field=&quot;quantity&quot; value=&quot;${sample.quantity}&quot; inputmode=&quot;numeric&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;any&quot; data-field=&quot;unitPrice&quot; value=&quot;${sample.unitPrice}&quot; placeholder=&quot;填價格&quot; inputmode=&quot;decimal&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;
+              &lt;select autocomplete=&quot;off&quot; class=&quot;form-select&quot; data-field=&quot;currency&quot;&gt;
+                &lt;option value=&quot;CNY&quot;${sample.currency === &#x27;CNY&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;人民幣&lt;/option&gt;
+                &lt;option value=&quot;TWD&quot;${sample.currency === &#x27;TWD&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;台幣&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;366&quot; step=&quot;1&quot; data-field=&quot;survivalDays&quot; value=&quot;${sample.survivalDays}&quot; inputmode=&quot;numeric&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;any&quot; data-field=&quot;sessionRemaining&quot; value=&quot;${sample.sessionRemaining}&quot; inputmode=&quot;decimal&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;input autocomplete=&quot;off&quot; class=&quot;form-control&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;any&quot; data-field=&quot;weeklyRemaining&quot; value=&quot;${sample.weeklyRemaining}&quot; inputmode=&quot;decimal&quot;&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-ghost&quot; data-remove=&quot;${sample.id}&quot; aria-label=&quot;刪除 ${escapeHtml(sample.name || `樣本 ${sample.id}`)}&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;刪除&lt;/span&gt;&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;`;
+      }
+
+      function renderInputs(rows = samples) {
+        sampleBody.insertAdjacentHTML(&#x27;beforeend&#x27;, rows.map(rowMarkup).join(&#x27;&#x27;));
+      }
+
+      function calculate(sample, row, settings) {
+        const field = key =&gt; row.querySelector(`[data-field=&quot;${key}&quot;]`);
+        const official = sample.plan === &#x27;5X&#x27; ? settings.official5x : settings.official20x;
+        const fx = sample.currency === &#x27;TWD&#x27; ? 1 : settings.fx.value;
+        const quantity = readNumber(field(&#x27;quantity&#x27;), &#x27;請填 1 至 9,007,199,254,740,991 的整數件數。&#x27;);
+        const unitPrice = readNumber(field(&#x27;unitPrice&#x27;), &#x27;請填大於 0 的實付單價。&#x27;, true);
+        const survival = readNumber(field(&#x27;survivalDays&#x27;), &#x27;請填 1 至 366 的整數天數。&#x27;);
+        const session = readNumber(field(&#x27;sessionRemaining&#x27;), &#x27;請填 0 至 100%。&#x27;);
+        const weekly = readNumber(field(&#x27;weeklyRemaining&#x27;), &#x27;請填 0 至 100%。&#x27;);
+
+        const unitCost = unitPrice.value * fx;
+        const cost = unitCost * quantity.value;
+        const hasCostInputs = Number.isFinite(unitPrice.value) &amp;&amp; Number.isFinite(fx) &amp;&amp; Number.isFinite(quantity.value);
+        const costOutOfRange = hasCostInputs &amp;&amp; (!Number.isFinite(cost) || cost &lt;= 0);
+        if (costOutOfRange) showFieldError(field(&#x27;unitPrice&#x27;), &#x27;單價 × 匯率 × 數量超出可計算範圍。&#x27;);
+        const validPrice = hasCostInputs &amp;&amp; !costOutOfRange;
+        const unit = validPrice ? product(unitPrice.exact, sample.currency === &#x27;TWD&#x27; ? decimal(&#x27;1&#x27;) : settings.fx.exact) : null;
+        const totalCost = unit &amp;&amp; product(unit, quantity.exact);
+        const daily = unit &amp;&amp; !survival.invalid ? { n: unit.n, d: unit.d * BigInt(survival.value) } : null;
+        const effectiveDaily = validPrice ? unitCost / survival.value : NaN;
+        const officialDaily = official.value / settings.billingDays.value;
+        const monthly = official.exact;
+        const days = unit &amp;&amp; monthly &amp;&amp; !settings.billingDays.invalid
+          ? { n: unit.n * BigInt(settings.billingDays.value) * monthly.d, d: unit.d * monthly.n } : null;
+        const breakEvenDay = days ? (days.n + days.d - 1n) / days.d : null;
+        const priceRatio = effectiveDaily / officialDaily;
+        const priceReady = breakEvenDay !== null &amp;&amp; !survival.invalid;
+        const pricePass = priceReady &amp;&amp; survival.value &gt;= breakEvenDay;
+        const capacityMultiple = sample.plan === &#x27;20X&#x27; ? 4 : 1;
+        const sessionCapacity = validPrice &amp;&amp; !session.invalid
+          ? product(session.exact, { n: BigInt(quantity.value) * BigInt(capacityMultiple), d: 100n }) : null;
+        const burstReady = validPrice &amp;&amp; !session.invalid &amp;&amp; !settings.burstDemand.invalid;
+        const weeklyReady = validPrice &amp;&amp; !weekly.invalid &amp;&amp; !settings.weeklyThreshold.invalid;
+        const burstPass = burstReady &amp;&amp; !below(sessionCapacity, settings.burstDemand.exact);
+        const weeklyPass = weeklyReady &amp;&amp; !below(weekly.exact, settings.weeklyThreshold.exact);
+        const risk = riskFor(sample.source);
+        const invalid = quantity.invalid || unitPrice.invalid || costOutOfRange || survival.invalid ||
+          session.invalid || weekly.invalid || official.invalid || settings.billingDays.invalid ||
+          settings.burstDemand.invalid || settings.weeklyThreshold.invalid ||
+          (sample.currency === &#x27;CNY&#x27; &amp;&amp; !Number.isNaN(unitPrice.value) &amp;&amp; settings.fx.invalid);
+        const constraintsPass = pricePass &amp;&amp; burstPass &amp;&amp; weeklyPass;
+        let conclusion = &#x27;待填價格&#x27;;
+        if (invalid) conclusion = &#x27;輸入有誤&#x27;;
+        else if (Number.isFinite(unitPrice.value) &amp;&amp; !Number.isFinite(fx)) conclusion = &#x27;待填匯率&#x27;;
+        else if (validPrice &amp;&amp; breakEvenDay === null) conclusion = &#x27;待填官方價格&#x27;;
+        else if (priceReady &amp;&amp; !pricePass) conclusion = &#x27;尚未回本&#x27;;
+        else if (priceReady &amp;&amp; !burstPass) conclusion = &#x27;五小時不足&#x27;;
+        else if (priceReady &amp;&amp; !weeklyPass) conclusion = &#x27;週額度不足&#x27;;
+        else if (constraintsPass &amp;&amp; risk.level === &#x27;high&#x27;) conclusion = &#x27;價格可行／高風險&#x27;;
+        else if (constraintsPass &amp;&amp; risk.level === &#x27;medium&#x27;) conclusion = &#x27;可行／需限制&#x27;;
+        else if (constraintsPass) conclusion = &#x27;合適&#x27;;
+        return {
+          sample,
+          quantity: quantity.value,
+          totalCost,
+          effectiveDaily: daily,
+          ratioLabel: priceReady ? ratioText(days.n, days.d * BigInt(survival.value)) : &#x27;&#x27;,
+          breakEvenDay,
+          priceRatio,
+          priceReady,
+          pricePass,
+          sessionCapacity,
+          burstReady,
+          weeklyReady,
+          burstPass,
+          weeklyPass,
+          risk,
+          constraintsPass,
+          conclusion,
+          validPrice
+        };
+      }
+
+      function ratioText(n, d) {
+        const tenths = rounded({ n: n * 1000n, d });
+        if (tenths === 1000n &amp;&amp; n !== d) return n &lt; d ? &#x27;&lt;100%&#x27; : &#x27;&gt;100%&#x27;;
+        return tenths ? `${tenths / 10n}.${tenths % 10n}%` : &#x27;&lt;0.1%&#x27;;
+      }
+
+      function status(pass, yes, no) {
+        return `&lt;span class=&quot;${pass ? &#x27;status-pass&#x27; : &#x27;status-warn&#x27;}&quot;&gt;${pass ? yes : no}&lt;/span&gt;`;
+      }
+
+      function renderResults(results) {
+        resultBody.innerHTML = results.map((result, index) =&gt; {
+          const sample = result.sample;
+          const label = sample.name.trim() || `樣本 ${index + 1}`;
+          return `
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;${escapeHtml(label)} · ${sample.plan}&lt;/th&gt;
+              &lt;td class=&quot;text-end text-nowrap&quot;&gt;${money(result.totalCost)}&lt;/td&gt;
+              &lt;td class=&quot;text-end text-nowrap&quot;&gt;${money(result.effectiveDaily)}&lt;/td&gt;
+              &lt;td class=&quot;text-end text-nowrap&quot;&gt;${result.breakEvenDay !== null ? `${result.breakEvenDay} 天` : &#x27;—&#x27;}&lt;/td&gt;
+              &lt;td&gt;${result.priceReady ? status(result.pricePass, &#x27;通過&#x27;, &#x27;未通過&#x27;) : &#x27;待計算&#x27;}&lt;/td&gt;
+              &lt;td&gt;${result.burstReady ? status(result.burstPass, &#x27;通過&#x27;, &#x27;未通過&#x27;) + &#x27; &#x27; + capacityText(result.sessionCapacity) : &#x27;待計算&#x27;}&lt;/td&gt;
+              &lt;td&gt;${result.weeklyReady ? status(result.weeklyPass, &#x27;通過&#x27;, &#x27;未通過&#x27;) : &#x27;待計算&#x27;}&lt;/td&gt;
+              &lt;td class=&quot;${result.risk.level === &#x27;high&#x27; ? &#x27;status-warn&#x27; : &#x27;&#x27;}&quot;&gt;${result.risk.label}&lt;/td&gt;
+              &lt;td class=&quot;${result.constraintsPass &amp;&amp; result.risk.level !== &#x27;high&#x27; ? &#x27;status-pass&#x27; : result.conclusion === &#x27;輸入有誤&#x27; || result.conclusion.includes(&#x27;高風險&#x27;) || result.conclusion.includes(&#x27;不足&#x27;) || result.conclusion.includes(&#x27;未回本&#x27;) ? &#x27;status-warn&#x27; : &#x27;&#x27;}&quot;&gt;${result.conclusion}&lt;/td&gt;
+            &lt;/tr&gt;`;
+        }).join(&#x27;&#x27;);
+      }
+
+      function svgEl(name, attrs = {}, text = &#x27;&#x27;) {
+        const node = document.createElementNS(NS, name);
+        Object.entries(attrs).forEach(([key, value]) =&gt; node.setAttribute(key, String(value)));
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      function clearChart(svg) {
+        while (svg.lastChild &amp;&amp; ![&#x27;title&#x27;, &#x27;desc&#x27;].includes(svg.lastChild.tagName)) svg.removeChild(svg.lastChild);
+      }
+
+      function drawChart(results) {
+        const chartable = results.filter(result =&gt; Number.isFinite(result.priceRatio * 100));
+        const empty = root.querySelector(&#x27;#chart-empty&#x27;);
+        const wrap = root.querySelector(&#x27;#chart-wrap&#x27;);
+        const svg = root.querySelector(&#x27;#cost-chart&#x27;);
+        clearChart(svg);
+        if (!chartable.length) {
+          empty.hidden = false;
+          wrap.hidden = true;
+          return;
+        }
+        empty.hidden = true;
+        wrap.hidden = false;
+        const canvasWidth = Math.max(320, Math.round(root.getBoundingClientRect().width || 736));
+        const compact = canvasWidth &lt; 520;
+        const left = compact ? 106 : 190;
+        const right = compact ? 42 : 76;
+        const top = 34;
+        const rowH = 48;
+        const height = top + chartable.length * rowH + 24;
+        svg.setAttribute(&#x27;viewBox&#x27;, `0 0 ${canvasWidth} ${height}`);
+        const width = canvasWidth - left - right;
+        const ratios = chartable.map(result =&gt; result.priceRatio * 100);
+        const largestRatio = ratios.reduce((max, ratio) =&gt; Math.max(max, ratio), 150);
+        const maxRatio = largestRatio &lt;= 550 ? Math.ceil(largestRatio / 50) * 50 : largestRatio;
+        const targetStep = maxRatio / 10;
+        const magnitude = 10 ** Math.floor(Math.log10(targetStep));
+        const step = maxRatio &lt;= 550 ? 50 : [1, 2, 5, 10].find(multiple =&gt; multiple * magnitude &gt;= targetStep) * magnitude;
+        const x = value =&gt; left + value / maxRatio * width;
+        const ticks = Array.from({ length: 12 }, (_, index) =&gt; index * step).filter(tick =&gt; tick &lt;= maxRatio);
+        if (!ticks.includes(100)) ticks.push(100);
+        for (const tick of ticks) {
+          svg.appendChild(svgEl(&#x27;line&#x27;, { x1: x(tick), y1: top - 14, x2: x(tick), y2: height - 18, class: tick === 100 ? &#x27;break-line&#x27; : &#x27;grid-line&#x27; }));
+          if (tick !== 100 || x(tick) - left &gt;= 28) {
+            const label = tick &gt;= 1e6 ? tick.toExponential(0) : String(tick);
+            svg.appendChild(svgEl(&#x27;text&#x27;, { x: x(tick), y: 16, &#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;axis-text text-small&#x27; }, `${label}%`));
+          }
+        }
+        chartable.forEach((result, index) =&gt; {
+          const y = top + index * rowH;
+          const label = result.sample.name.trim() || `樣本 ${index + 1}`;
+          const shortLabel = compact &amp;&amp; label.length &gt; 8 ? `${label.slice(0, 7)}…` : label;
+          svg.appendChild(svgEl(&#x27;text&#x27;, { x: left - 10, y: y + 18, &#x27;text-anchor&#x27;: &#x27;end&#x27;, class: &#x27;value-text&#x27; }, shortLabel));
+          svg.appendChild(svgEl(&#x27;text&#x27;, { x: left - 10, y: y + 34, &#x27;text-anchor&#x27;: &#x27;end&#x27;, class: &#x27;axis-text text-small&#x27; }, result.sample.plan));
+          const ratio = result.priceRatio * 100;
+          const barWidth = Math.max(2, x(ratio) - left);
+          const rect = svgEl(&#x27;rect&#x27;, { x: left, y, width: barWidth, height: 30, rx: 5, class: result.pricePass ? &#x27;bar-pass&#x27; : &#x27;bar-fail&#x27; });
+          rect.appendChild(svgEl(&#x27;title&#x27;, {}, `${label}：${result.ratioLabel}，${money(result.effectiveDaily)}／天`));
+          svg.appendChild(rect);
+          const labelX = Math.min(left + barWidth + 8, canvasWidth - 8);
+          svg.appendChild(svgEl(&#x27;text&#x27;, { x: labelX, y: y + 20, &#x27;text-anchor&#x27;: labelX &gt;= canvasWidth - 12 ? &#x27;end&#x27; : &#x27;start&#x27;, class: &#x27;value-text text-small&#x27; }, `${result.ratioLabel} · ${money(result.effectiveDaily)}`));
+        });
+      }
+
+      function updateStats(results) {
+        const valid = results.filter(result =&gt; result.validPrice);
+        const purchased = valid.filter(result =&gt; result.sample.purchased);
+        const purchasedCount = purchased.reduce((sum, result) =&gt; sum + BigInt(result.quantity), 0n);
+        const actualSpend = purchased.reduce((sum, { totalCost: cost }) =&gt; {
+          const d = sum.d &gt; cost.d ? sum.d : cost.d;
+          return { n: sum.n * (d / sum.d) + cost.n * (d / cost.d), d };
+        }, decimal(&#x27;0&#x27;));
+        const fitCount = results.filter(result =&gt; result.constraintsPass).length;
+        root.querySelector(&#x27;#sample-count&#x27;).textContent = String(valid.length);
+        root.querySelector(&#x27;#purchased-count&#x27;).textContent = String(purchasedCount);
+        root.querySelector(&#x27;#actual-spend&#x27;).textContent = money(actualSpend);
+        root.querySelector(&#x27;#fit-count&#x27;).textContent = String(fitCount);
+      }
+
+      let results = [];
+      function recalculate() {
+        const needsFx = samples.some(sample =&gt; sample.currency === &#x27;CNY&#x27; &amp;&amp; sample.unitPrice !== &#x27;&#x27;);
+        const settings = {
+          official5x: readNumber(controls.official5x, &#x27;請填大於 0 的官方 5X 月費。&#x27;, true),
+          official20x: readNumber(controls.official20x, &#x27;請填大於 0 的官方 20X 月費。&#x27;, true),
+          billingDays: readNumber(controls.billingDays, &#x27;請填 1 至 366 的整數天數。&#x27;),
+          burstDemand: readNumber(controls.burstDemand, &#x27;請填 0.25 至 20。&#x27;),
+          weeklyThreshold: readNumber(controls.weeklyThreshold, &#x27;請填 0 至 100%。&#x27;),
+          fx: needsFx ? readNumber(controls.fx, &#x27;請填大於 0 的人民幣匯率。&#x27;, true) : { value: NaN, invalid: false }
+        };
+        if (!needsFx) showFieldError(controls.fx, &#x27;&#x27;);
+        results = Array.from(sampleBody.rows, (row, index) =&gt; calculate(samples[index], row, settings));
+        updateStats(results);
+        renderResults(results);
+        drawChart(results);
+      }
+
+      function updateSampleFromControl(control) {
+        const row = control.closest(&#x27;tr[data-id]&#x27;);
+        if (!row) return;
+        const sample = samples.find(item =&gt; item.id === Number(row.dataset.id));
+        if (!sample) return;
+        const field = control.dataset.field;
+        if (!field) return;
+        sample[field] = control.type === &#x27;checkbox&#x27; ? control.checked : control.value;
+        recalculate();
+      }
+
+      sampleBody.addEventListener(&#x27;input&#x27;, event =&gt; updateSampleFromControl(event.target));
+      sampleBody.addEventListener(&#x27;change&#x27;, event =&gt; updateSampleFromControl(event.target));
+      sampleBody.addEventListener(&#x27;click&#x27;, event =&gt; {
+        const button = event.target.closest(&#x27;button[data-remove]&#x27;);
+        if (!button) return;
+        samples = samples.filter(sample =&gt; sample.id !== Number(button.dataset.remove));
+        button.closest(&#x27;tr&#x27;).remove();
+        recalculate();
+      });
+      root.querySelector(&#x27;#add-sample&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+        samples.push({
+          id: nextId++,
+          purchased: false,
+          name: &#x27;&#x27;,
+          plan: &#x27;20X&#x27;,
+          source: &#x27;resale&#x27;,
+          quantity: 1,
+          unitPrice: &#x27;&#x27;,
+          currency: &#x27;CNY&#x27;,
+          survivalDays: 30,
+          sessionRemaining: 100,
+          weeklyRemaining: 100
+        });
+        renderInputs(samples.slice(-1));
+        recalculate();
+      });
+      Object.values(controls).forEach(control =&gt; control.addEventListener(&#x27;input&#x27;, recalculate));
+      if (&#x27;ResizeObserver&#x27; in window) {
+        let lastWidth = 0;
+        new ResizeObserver(entries =&gt; {
+          const width = Math.round(entries[0].contentRect.width);
+          if (width &amp;&amp; width !== lastWidth) {
+            lastWidth = width;
+            drawChart(results);
+          }
+        }).observe(root);
+      }
+      renderInputs();
+      recalculate();
+    })();
+  &lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  const tooltipId = `calc-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const box = trigger.getBoundingClientRect();
+    const { width, height } = floating.getBoundingClientRect();
+    const limit = (v, max) =&gt; Math.max(tooltipGap, Math.min(v, max - tooltipGap));
+    const x = limit(box.left + (box.width - width) / 2, innerWidth - width);
+    const above = box.top - height - tooltipGap;
+    const y = limit(above &gt;= tooltipGap ? above : box.bottom + tooltipGap, innerHeight - height);
+    floating.style.transform = `translate(${x}px, ${y}px)`;
+    floating.style.visibility = &quot;visible&quot;;
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const refresh = () =&gt; updatePosition(trigger, floating);
+    window.addEventListener(&#x27;scroll&#x27;, refresh, true);
+    window.addEventListener(&#x27;resize&#x27;, refresh);
+    autoUpdateCleanup = () =&gt; {
+      window.removeEventListener(&#x27;scroll&#x27;, refresh, true);
+      window.removeEventListener(&#x27;resize&#x27;, refresh);
+    };
+    refresh();
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger &amp;&amp; event.target.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
